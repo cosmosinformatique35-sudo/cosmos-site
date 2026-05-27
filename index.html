@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmos Informatique — Solutions Numériques Professionnelles</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<style>
+:root {
+  --ink:#0a0f1e; --ink2:#1a2340; --sky:#1e6bff; --sky-light:#4d8fff; --sky-dark:#1248c7;
+  --accent:#00e5c3; --accent2:#ff6b2b; --fog:#f0f4ff; --white:#ffffff; --muted:#5a6a8a;
+  --border:#dde4f5; --r:10px; --orange:#f97316;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f5f6fa;color:var(--ink);overflow-x:hidden;}
+
+/* ══════════════════════════════════════════
+   TOP PROMO BAR
+══════════════════════════════════════════ */
+.promo-bar{
+  background:linear-gradient(90deg,var(--sky-dark) 0%,var(--sky) 50%,var(--accent) 100%);
+  color:white; text-align:center; padding:0.45rem 1rem;
+  font-size:0.82rem; font-weight:600; letter-spacing:0.3px;
+  position:relative;
+}
+.promo-bar strong{color:#fde68a;}
+.promo-bar .pb-right{
+  position:absolute; right:1.5rem; top:50%; transform:translateY(-50%);
+  display:flex; align-items:center; gap:0.4rem;
+}
+.promo-bar .pb-phone{
+  background:white; color:var(--sky-dark);
+  padding:0.2rem 0.75rem; border-radius:50px;
+  font-weight:800; font-size:0.8rem;
+  display:flex; align-items:center; gap:0.35rem;
+  text-decoration:none;
+}
+.promo-bar .pb-clock{
+  background:rgba(255,255,255,0.18); padding:0.2rem 0.75rem;
+  border-radius:50px; font-size:0.78rem;
+  display:flex; align-items:center; gap:0.35rem;
+}
+
+/* ══════════════════════════════════════════
+   MAIN NAVBAR (Jumia-style)
+══════════════════════════════════════════ */
+.navbar{
+  background:var(--sky);
+  position:sticky; top:0; z-index:1000;
+  box-shadow:0 2px 16px rgba(18,72,199,0.25);
+}
+.navbar-inner{
+  max-width:1280px; margin:0 auto;
+  display:flex; align-items:center; gap:1rem;
+  padding:0.65rem 1.5rem;
+}
+.nav-logo{
+  display:flex; align-items:center; gap:0.5rem;
+  text-decoration:none; flex-shrink:0;
+}
+.nav-logo-icon{
+  width:38px;height:38px;
+  background:white; border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem; color:var(--sky-dark);
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+.nav-logo-text{
+  font-family:'Syne',sans-serif; font-weight:800;
+  font-size:1.05rem; color:white; line-height:1.1;
+}
+.nav-logo-text small{font-size:0.62rem;opacity:0.8;display:block;font-weight:400;}
+
+/* Search bar */
+.nav-search{
+  flex:1; display:flex; align-items:center;
+  background:white; border-radius:8px;
+  overflow:hidden; border:2px solid rgba(255,255,255,0.3);
+  transition:border-color 0.2s;
+  max-width:600px;
+}
+.nav-search:focus-within{border-color:var(--accent);}
+.nav-search-cat{
+  background:#f0f4ff; border:none; border-right:1.5px solid var(--border);
+  padding:0 0.85rem; height:42px; font-size:0.82rem; font-weight:600;
+  color:var(--ink); cursor:pointer; white-space:nowrap;
+}
+.nav-search input{
+  flex:1; border:none; outline:none;
+  padding:0 0.85rem; font-size:0.92rem; color:var(--ink);
+  background:transparent; height:42px;
+}
+.nav-search-btn{
+  background:var(--accent2); border:none; padding:0 1.1rem;
+  height:42px; color:white; font-weight:700; font-size:0.9rem;
+  cursor:pointer; display:flex;align-items:center;gap:0.4rem;
+  transition:background 0.2s; white-space:nowrap;
+}
+.nav-search-btn:hover{background:#e85520;}
+
+/* Nav right actions */
+.nav-actions{display:flex;align-items:center;gap:0.5rem;flex-shrink:0;}
+.nav-btn{
+  display:flex;align-items:center;gap:0.4rem;
+  color:white;text-decoration:none;
+  padding:0.4rem 0.8rem; border-radius:7px;
+  font-size:0.85rem;font-weight:600;
+  transition:background 0.2s; white-space:nowrap;
+  border:none;cursor:pointer;background:transparent;
+}
+.nav-btn:hover{background:rgba(255,255,255,0.18);}
+.nav-btn i{font-size:1.1rem;}
+.nav-btn .nav-btn-label{font-size:0.72rem;opacity:0.85;display:block;line-height:1;}
+.nav-btn-stack{display:flex;flex-direction:column;align-items:flex-start;}
+.nav-btn-main{font-size:0.85rem;font-weight:700;line-height:1.2;}
+.cart-badge{
+  background:var(--accent2);color:white;
+  width:18px;height:18px;border-radius:50%;
+  font-size:0.68rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  margin-left:-6px;margin-top:-8px;
+}
+.nav-btn.btn-sub{
+  background:var(--accent); color:var(--ink);
+  border-radius:7px; font-weight:700;
+}
+.nav-btn.btn-sub:hover{background:#00c9aa;}
+.hamburger{display:none;background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;}
+
+/* ══════════════════════════════════════════
+   CATEGORY NAV BAR (2nd bar)
+══════════════════════════════════════════ */
+.cat-navbar{
+  background:white;
+  border-bottom:1.5px solid var(--border);
+  position:sticky; top:57px; z-index:990;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+.cat-navbar-inner{
+  max-width:1280px; margin:0 auto;
+  display:flex; align-items:stretch;
+  padding:0 1.5rem;
+  overflow-x:auto; gap:0;
+}
+.cat-navbar-inner::-webkit-scrollbar{height:0;}
+.cat-nav-item{
+  display:flex;align-items:center;gap:0.4rem;
+  padding:0.7rem 1rem;
+  font-size:0.83rem;font-weight:600;color:var(--ink);
+  text-decoration:none;white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;cursor:pointer;
+  border:none;background:none;
+}
+.cat-nav-item:hover,.cat-nav-item.active{
+  color:var(--sky);border-bottom-color:var(--sky);
+}
+.cat-nav-item i{font-size:1rem;}
+/* All categories button */
+.cat-nav-all{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.7rem 1rem;
+  font-size:0.85rem;font-weight:700;color:var(--sky-dark);
+  background:var(--fog);border-right:1.5px solid var(--border);
+  cursor:pointer;white-space:nowrap;border:none;
+  position:relative;
+}
+.cat-nav-all:hover{background:#e0e8ff;}
+
+/* Dropdown */
+.cat-dropdown{
+  position:absolute;top:100%;left:0;
+  width:240px;
+  background:white;
+  box-shadow:0 12px 40px rgba(0,0,0,0.15);
+  border-radius:0 0 12px 12px;
+  border:1.5px solid var(--border);
+  z-index:2000;
+  display:none;
+}
+.cat-dropdown.open{display:block;}
+.cat-dd-item{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.7rem 1.1rem;
+  font-size:0.88rem;font-weight:500;color:var(--ink);
+  text-decoration:none;transition:background 0.15s;
+  cursor:pointer;border:none;background:none;width:100%;text-align:left;
+}
+.cat-dd-item:hover{background:var(--fog);color:var(--sky);}
+.cat-dd-item i{font-size:1.05rem;color:var(--sky);width:20px;}
+
+/* ══════════════════════════════════════════
+   HERO BANNER (slider style)
+══════════════════════════════════════════ */
+.hero-wrap{max-width:1280px;margin:1.25rem auto;padding:0 1.5rem;display:grid;grid-template-columns:220px 1fr 180px;gap:1rem;}
+.hero-sidebar{
+  background:white;border-radius:var(--r);
+  border:1.5px solid var(--border);overflow:hidden;
+}
+.hero-sidebar-title{
+  padding:0.75rem 1rem;font-weight:700;font-size:0.85rem;
+  background:var(--sky);color:white;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.hs-item{
+  display:flex;align-items:center;gap:0.6rem;
+  padding:0.6rem 1rem;font-size:0.83rem;color:var(--ink);
+  text-decoration:none;transition:background 0.15s;
+  border-bottom:1px solid var(--border);cursor:pointer;border-left:none;background:none;width:100%;text-align:left;
+}
+.hs-item:hover{background:var(--fog);color:var(--sky);}
+.hs-item i{font-size:0.95rem;color:var(--muted);width:18px;}
+.hs-item:hover i{color:var(--sky);}
+
+.hero-banner{
+  border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);
+  position:relative;min-height:280px;display:flex;align-items:center;
+  padding:2.5rem;
+}
+.hero-banner-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(30,107,255,0.07)1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,107,255,0.07)1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-glow{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(30,107,255,0.3)0%,transparent 70%);top:-80px;right:-80px;pointer-events:none;}
+.hero-glow2{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(0,229,195,0.15)0%,transparent 70%);bottom:0;left:100px;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:480px;}
+.hero-badge-pill{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  background:rgba(0,229,195,0.15);border:1px solid rgba(0,229,195,0.35);
+  color:var(--accent);padding:0.3rem 0.9rem;border-radius:50px;
+  font-size:0.78rem;font-weight:700;margin-bottom:1rem;
+}
+.hero-badge-pill::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:p2 1.5s infinite;}
+@keyframes p2{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:white;line-height:1.15;margin-bottom:0.75rem;}
+.hero-title .hl{color:var(--accent);}
+.hero-title .hl2{color:var(--sky-light);}
+.hero-desc{font-size:0.95rem;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:1.5rem;}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap;}
+.btn-hero-p{
+  background:var(--sky);color:white;text-decoration:none;
+  padding:0.65rem 1.5rem;border-radius:8px;font-weight:700;font-size:0.9rem;
+  display:flex;align-items:center;gap:0.4rem;
+  box-shadow:0 6px 18px rgba(30,107,255,0.4);transition:all 0.25s;border:none;cursor:pointer;
+}
+.btn-hero-p:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(30,107,255,0.5);}
+.btn-hero-s{
+  background:rgba(255,255,255,0.12);color:white;text-decoration:none;
+  padding:0.65rem 1.5rem;border-radius:8px;font-weight:600;font-size:0.9rem;
+  display:flex;align-items:center;gap:0.4rem;
+  border:1.5px solid rgba(255,255,255,0.25);transition:all 0.25s;cursor:pointer;
+}
+.btn-hero-s:hover{background:rgba(255,255,255,0.22);}
+.hero-stats{display:flex;gap:1.5rem;margin-top:1.5rem;}
+.hs-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:white;}
+.hs-label{font-size:0.72rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.4px;}
+
+/* Right quick cards */
+.hero-quick{display:flex;flex-direction:column;gap:0.75rem;}
+.quick-card{
+  background:white;border-radius:var(--r);
+  border:1.5px solid var(--border);
+  padding:0.85rem;cursor:pointer;
+  transition:all 0.2s;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:0.4rem;
+}
+.quick-card:hover{border-color:var(--sky);box-shadow:0 6px 20px rgba(30,107,255,0.1);transform:translateY(-2px);}
+.quick-card-icon{font-size:1.6rem;}
+.quick-card-label{font-size:0.75rem;font-weight:700;color:var(--ink);line-height:1.3;}
+.quick-card-sub{font-size:0.7rem;color:var(--sky);font-weight:600;}
+
+/* ══════════════════════════════════════════
+   PROMO CARDS ROW
+══════════════════════════════════════════ */
+.promo-row{max-width:1280px;margin:0 auto 1.25rem;padding:0 1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.promo-card{
+  background:white;border-radius:var(--r);border:1.5px solid var(--border);
+  padding:1rem;display:flex;align-items:center;gap:0.75rem;
+  transition:all 0.2s;cursor:pointer;
+}
+.promo-card:hover{border-color:var(--sky);box-shadow:0 4px 16px rgba(30,107,255,0.1);}
+.promo-card-icon{
+  width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.pc-blue{background:#eff6ff;color:var(--sky);}
+.pc-green{background:#f0fdf4;color:#16a34a;}
+.pc-orange{background:#fff7ed;color:var(--accent2);}
+.pc-purple{background:#faf5ff;color:#7c3aed;}
+.promo-card-text{font-size:0.82rem;font-weight:700;color:var(--ink);line-height:1.4;}
+.promo-card-sub{font-size:0.75rem;color:var(--muted);font-weight:400;}
+
+/* ══════════════════════════════════════════
+   SECTION LAYOUT
+══════════════════════════════════════════ */
+.section-wrap{max-width:1280px;margin:0 auto 2rem;padding:0 1.5rem;}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.1rem;padding-bottom:0.75rem;
+  border-bottom:2px solid var(--border);
+}
+.section-header-left{display:flex;align-items:center;gap:0.6rem;}
+.section-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--ink);}
+.section-tag-pill{background:var(--sky);color:white;padding:0.2rem 0.65rem;border-radius:6px;font-size:0.72rem;font-weight:700;}
+.section-see-all{color:var(--sky);font-size:0.85rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:0.3rem;}
+.section-see-all:hover{text-decoration:underline;}
+
+/* ══════════════════════════════════════════
+   PRODUCTS GRID
+══════════════════════════════════════════ */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.product-card{
+  background:white;border-radius:var(--r);
+  border:1.5px solid var(--border);overflow:hidden;
+  transition:all 0.25s;position:relative;
+  display:flex;flex-direction:column;
+}
+.product-card:hover{box-shadow:0 10px 36px rgba(30,107,255,0.13);transform:translateY(-4px);border-color:var(--sky-light);}
+.product-badge{
+  position:absolute;top:0.6rem;left:0.6rem;
+  padding:0.2rem 0.6rem;border-radius:5px;
+  font-size:0.68rem;font-weight:800;z-index:2;
+}
+.badge-new{background:var(--accent);color:var(--ink);}
+.badge-promo{background:var(--accent2);color:white;}
+.badge-pop{background:var(--sky);color:white;}
+.product-img{
+  height:170px;background:var(--fog);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;
+}
+.product-wishlist{
+  position:absolute;top:0.5rem;right:0.5rem;
+  width:30px;height:30px;border-radius:50%;
+  background:white;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:0.85rem;color:var(--muted);
+  transition:all 0.2s;
+}
+.product-wishlist:hover{color:var(--accent2);border-color:var(--accent2);}
+.product-body{padding:0.85rem;flex:1;display:flex;flex-direction:column;}
+.product-cat{font-size:0.7rem;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:0.25rem;}
+.product-name{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;line-height:1.3;}
+.product-desc{font-size:0.78rem;color:var(--muted);line-height:1.45;margin-bottom:0.75rem;flex:1;}
+.product-price{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--sky);margin-bottom:0.5rem;}
+.product-price small{font-size:0.7rem;font-weight:400;color:var(--muted);display:block;font-family:'DM Sans',sans-serif;}
+.product-footer{display:flex;gap:0.5rem;}
+.btn-cart{
+  flex:1;background:var(--sky);color:white;border:none;
+  padding:0.5rem 0.75rem;border-radius:7px;
+  font-weight:600;font-size:0.8rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:0.35rem;
+  transition:all 0.2s;
+}
+.btn-cart:hover{background:var(--sky-dark);}
+.btn-buy-now{
+  background:var(--accent2);color:white;border:none;
+  padding:0.5rem 0.75rem;border-radius:7px;
+  font-weight:600;font-size:0.8rem;cursor:pointer;
+  display:flex;align-items:center;gap:0.35rem;
+  transition:all 0.2s;white-space:nowrap;
+}
+.btn-buy-now:hover{background:#e85520;}
+
+/* ══════════════════════════════════════════
+   SOFTWARE CARDS
+══════════════════════════════════════════ */
+.software-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;}
+.software-card{
+  background:var(--ink);border-radius:var(--r);
+  padding:1.75rem;position:relative;overflow:hidden;
+  transition:all 0.3s;
+}
+.software-card::after{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:130px;height:130px;
+  background:radial-gradient(circle,rgba(30,107,255,0.25)0%,transparent 70%);
+  border-radius:50%;
+}
+.software-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.software-icon{font-size:2.2rem;margin-bottom:0.75rem;}
+.software-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:white;margin-bottom:0.4rem;}
+.software-desc{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:1rem;}
+.software-features{list-style:none;margin-bottom:1.25rem;}
+.software-features li{font-size:0.82rem;color:rgba(255,255,255,0.7);padding:0.25rem 0;display:flex;align-items:center;gap:0.4rem;}
+.software-features li::before{content:'✓';color:var(--accent);font-weight:700;}
+.software-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}
+.software-price{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--accent);}
+.software-price small{font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;font-family:'DM Sans',sans-serif;font-weight:400;}
+.btn-soft{
+  background:var(--sky);color:white;border:none;
+  padding:0.55rem 1.1rem;border-radius:7px;
+  font-weight:600;cursor:pointer;transition:all 0.2s;font-size:0.85rem;
+  display:flex;align-items:center;gap:0.35rem;
+}
+.btn-soft:hover{background:var(--sky-dark);}
+.btn-renew{
+  background:var(--accent);color:var(--ink);border:none;
+  padding:0.55rem 1.1rem;border-radius:7px;
+  font-weight:700;cursor:pointer;transition:all 0.2s;font-size:0.85rem;
+  display:flex;align-items:center;gap:0.35rem;
+}
+.btn-renew:hover{background:#00c9aa;}
+
+/* ══════════════════════════════════════════
+   SHOP FILTERS
+══════════════════════════════════════════ */
+.shop-filters{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;}
+.filter-btn{
+  padding:0.4rem 1rem;border-radius:50px;
+  border:1.5px solid var(--border);background:white;
+  color:var(--ink);font-weight:600;font-size:0.82rem;cursor:pointer;transition:all 0.2s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--sky);color:white;border-color:var(--sky);}
+
+/* ══════════════════════════════════════════
+   SUBSCRIPTION RENEWAL SECTION
+══════════════════════════════════════════ */
+.renew-section{
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);
+  border-radius:16px;padding:2.5rem;
+  position:relative;overflow:hidden;
+  border:1.5px solid rgba(30,107,255,0.2);
+}
+.renew-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(30,107,255,0.06)1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,107,255,0.06)1px,transparent 1px);
+  background-size:36px 36px;
+}
+.renew-section::after{
+  content:'';position:absolute;width:350px;height:350px;
+  background:radial-gradient(circle,rgba(0,229,195,0.1)0%,transparent 70%);
+  top:-80px;right:-80px;pointer-events:none;
+}
+.renew-inner{position:relative;z-index:1;}
+.renew-top{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.renew-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:white;margin-bottom:0.5rem;}
+.renew-title span{color:var(--accent);}
+.renew-desc{font-size:0.9rem;color:rgba(255,255,255,0.6);line-height:1.65;margin-bottom:1.25rem;}
+.renew-badges{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.renew-badge{
+  display:flex;align-items:center;gap:0.35rem;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.75);padding:0.3rem 0.75rem;border-radius:6px;font-size:0.78rem;font-weight:600;
+}
+/* Renew form */
+.renew-form-box{
+  background:white;border-radius:14px;padding:1.75rem;
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);
+}
+.renew-form-title{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;
+  color:var(--ink);margin-bottom:0.25rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.renew-form-title i{color:var(--accent);}
+.renew-form-sub{font-size:0.82rem;color:var(--muted);margin-bottom:1.25rem;}
+.renew-form{display:flex;flex-direction:column;gap:0.85rem;}
+.form-group{display:flex;flex-direction:column;gap:0.3rem;}
+.form-label{font-size:0.8rem;font-weight:700;color:var(--ink);}
+.form-control{
+  padding:0.65rem 0.9rem;border:1.5px solid var(--border);
+  border-radius:8px;font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;color:var(--ink);outline:none;transition:all 0.2s;
+  background:white;
+}
+.form-control:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(30,107,255,0.1);}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;}
+.plan-option{
+  border:2px solid var(--border);border-radius:8px;
+  padding:0.6rem 0.4rem;cursor:pointer;text-align:center;
+  transition:all 0.2s;
+}
+.plan-option:hover{border-color:var(--sky-light);}
+.plan-option.selected{border-color:var(--sky);background:#eff6ff;}
+.plan-option input{display:none;}
+.plan-price{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;color:var(--sky);}
+.plan-label{font-size:0.72rem;color:var(--muted);font-weight:600;}
+.plan-save{font-size:0.68rem;color:#16a34a;font-weight:700;}
+.btn-renew-submit{
+  background:linear-gradient(135deg,var(--sky),var(--sky-dark));
+  color:white;border:none;padding:0.8rem;border-radius:9px;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  box-shadow:0 6px 18px rgba(30,107,255,0.35);transition:all 0.3s;
+}
+.btn-renew-submit:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,107,255,0.45);}
+.payment-methods{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.25rem;}
+.pm-label{font-size:0.75rem;color:var(--muted);font-weight:600;}
+.pm-tag{
+  background:var(--fog);border:1.5px solid var(--border);
+  border-radius:5px;padding:0.2rem 0.5rem;
+  font-size:0.72rem;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:0.25rem;
+}
+/* Renew steps */
+.renew-steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  margin-top:2rem;padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+.renew-step{text-align:center;}
+.renew-step-num{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(30,107,255,0.2);border:2px solid rgba(30,107,255,0.4);
+  color:var(--sky-light);font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 0.5rem;
+}
+.renew-step-title{font-size:0.85rem;font-weight:700;color:white;margin-bottom:0.2rem;}
+.renew-step-desc{font-size:0.75rem;color:rgba(255,255,255,0.5);}
+
+/* Client lookup result */
+.client-result{
+  background:var(--fog);border:1.5px solid var(--border);
+  border-radius:8px;padding:0.85rem;display:none;
+}
+.client-result.show{display:block;}
+.client-result-name{font-weight:700;font-size:0.9rem;color:var(--ink);display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem;}
+.client-result-meta{font-size:0.78rem;color:var(--muted);}
+.client-result-status{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  padding:0.15rem 0.5rem;border-radius:5px;font-size:0.72rem;font-weight:700;
+}
+.status-active{background:#dcfce7;color:#16a34a;}
+.status-expire{background:#fef3c7;color:#d97706;}
+.status-expired{background:#fee2e2;color:#dc2626;}
+
+/* Renew success modal */
+.success-overlay{
+  position:fixed;inset:0;background:rgba(10,15,30,0.75);
+  z-index:9999;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+  backdrop-filter:blur(6px);
+}
+.success-overlay.open{opacity:1;pointer-events:all;}
+.success-box{
+  background:white;border-radius:20px;padding:2.5rem;
+  max-width:460px;width:90%;text-align:center;
+  transform:scale(0.9);transition:transform 0.3s;
+  box-shadow:0 40px 100px rgba(0,0,0,0.4);
+}
+.success-overlay.open .success-box{transform:scale(1);}
+.success-icon{font-size:4rem;margin-bottom:1rem;}
+.success-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--ink);margin-bottom:0.5rem;}
+.success-desc{font-size:0.9rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem;}
+.success-detail{
+  background:var(--fog);border-radius:10px;padding:1rem;
+  margin-bottom:1.5rem;text-align:left;
+}
+.success-detail-row{display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;padding:0.3rem 0;border-bottom:1px solid var(--border);}
+.success-detail-row:last-child{border:none;font-weight:700;color:var(--sky);}
+.btn-success-close{
+  background:var(--sky);color:white;border:none;
+  padding:0.8rem 2rem;border-radius:10px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;
+  cursor:pointer;transition:all 0.25s;width:100%;
+}
+.btn-success-close:hover{background:var(--sky-dark);}
+.btn-success-wa{
+  background:#25D366;color:white;border:none;
+  padding:0.8rem 2rem;border-radius:10px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;
+  cursor:pointer;transition:all 0.25s;width:100%;margin-top:0.5rem;
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+}
+.btn-success-wa:hover{background:#1aab54;}
+
+/* ══════════════════════════════════════════
+   CART SYSTEM
+══════════════════════════════════════════ */
+.cart-toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--ink);color:white;
+  padding:0.9rem 1.4rem;border-radius:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+  border-left:4px solid var(--accent);
+  display:flex;align-items:center;gap:0.75rem;
+  z-index:9999;transform:translateX(200%);opacity:0;
+  transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  font-size:0.9rem;font-weight:500;
+}
+.cart-toast.show{transform:translateX(0);opacity:1;}
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,15,30,0.7);
+  z-index:5000;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px);
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{
+  background:white;border-radius:20px;padding:2rem;
+  max-width:520px;width:90%;max-height:80vh;overflow-y:auto;
+  transform:scale(0.9);transition:transform 0.3s;
+  box-shadow:0 40px 100px rgba(0,0,0,0.3);
+}
+.modal-overlay.open .modal-box{transform:scale(1);}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;}
+.modal-close{background:var(--fog);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:0.95rem;display:flex;align-items:center;justify-content:center;}
+.cart-item{display:flex;align-items:center;gap:0.85rem;padding:0.7rem 0;border-bottom:1px solid var(--border);}
+.cart-item-icon{font-size:1.8rem;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:700;font-size:0.9rem;}
+.cart-item-price{font-size:0.82rem;color:var(--sky);font-weight:600;}
+.cart-item-remove{background:none;border:none;color:#ef4444;cursor:pointer;font-size:0.95rem;padding:0.2rem;}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:0.85rem;border-top:2px solid var(--border);}
+.cart-total-label{font-weight:700;}
+.cart-total-val{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--sky);}
+.btn-checkout{width:100%;margin-top:0.85rem;background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;border:none;padding:0.85rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 6px 18px rgba(30,107,255,0.35);transition:all 0.3s;}
+.btn-checkout:hover{transform:translateY(-2px);}
+.cart-empty{text-align:center;padding:2rem 0;color:var(--muted);}
+.cart-empty i{font-size:2.8rem;display:block;margin-bottom:0.75rem;}
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════ */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem;}
+.testi-card{background:white;border-radius:var(--r);padding:1.5rem;border:1.5px solid var(--border);transition:all 0.3s;}
+.testi-card:hover{box-shadow:0 10px 32px rgba(30,107,255,0.09);transform:translateY(-3px);}
+.testi-stars{color:#fbbf24;margin-bottom:0.75rem;font-size:0.85rem;}
+.testi-text{font-size:0.88rem;color:var(--ink);line-height:1.65;margin-bottom:1rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:0.65rem;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--accent));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:white;font-size:0.9rem;flex-shrink:0;}
+.testi-name{font-weight:700;font-size:0.85rem;}
+.testi-role{font-size:0.75rem;color:var(--muted);}
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.contact-info-item{display:flex;align-items:flex-start;gap:0.85rem;margin-bottom:1.5rem;}
+.contact-info-icon{width:40px;height:40px;background:var(--fog);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--sky);flex-shrink:0;}
+.contact-info-label{font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;}
+.contact-info-val{font-weight:600;color:var(--ink);text-decoration:none;font-size:0.9rem;}
+.contact-info-val:hover{color:var(--sky);}
+.contact-form{display:flex;flex-direction:column;gap:0.85rem;}
+.btn-submit{background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;border:none;padding:0.85rem 1.75rem;border-radius:9px;font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 6px 18px rgba(30,107,255,0.35);transition:all 0.3s;}
+.btn-submit:hover{transform:translateY(-2px);}
+.form-success{display:none;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:9px;padding:0.85rem 1rem;color:#065f46;font-weight:600;align-items:center;gap:0.5rem;}
+.form-success.show{display:flex;}
+
+/* ══════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════ */
+.admin-overlay{position:fixed;inset:0;background:rgba(5,10,25,0.85);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(6px);}
+.admin-overlay.open{opacity:1;pointer-events:all;}
+.admin-box{background:white;border-radius:20px;width:95%;max-width:860px;max-height:90vh;overflow-y:auto;transform:scale(0.94);transition:transform 0.3s;box-shadow:0 40px 100px rgba(0,0,0,0.5);}
+.admin-overlay.open .admin-box{transform:scale(1);}
+.admin-header{background:var(--ink);border-radius:20px 20px 0 0;padding:1.35rem 1.75rem;display:flex;align-items:center;justify-content:space-between;}
+.admin-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:white;display:flex;align-items:center;gap:0.5rem;}
+.admin-title span{color:var(--accent);}
+.admin-close{background:rgba(255,255,255,0.1);border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;color:white;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.admin-close:hover{background:rgba(255,0,0,0.3);}
+.admin-body{padding:1.75rem;}
+.admin-tabs{display:flex;gap:0.5rem;margin-bottom:1.75rem;border-bottom:2px solid var(--border);padding-bottom:0;}
+.admin-tab{padding:0.55rem 1.25rem;border-radius:8px 8px 0 0;border:none;background:transparent;font-weight:600;font-size:0.85rem;cursor:pointer;color:var(--muted);transition:all 0.2s;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.admin-tab.active{color:var(--sky);border-bottom-color:var(--sky);background:var(--fog);}
+.admin-tab-panel{display:none;}
+.admin-tab-panel.active{display:block;}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;}
+.admin-form .full{grid-column:1/-1;}
+.admin-form .form-group{display:flex;flex-direction:column;gap:0.3rem;}
+.admin-form .form-label{font-size:0.8rem;font-weight:700;color:var(--ink);}
+.btn-admin-add{background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;border:none;padding:0.7rem 1.5rem;border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;gap:0.4rem;transition:all 0.3s;box-shadow:0 4px 12px rgba(30,107,255,0.3);}
+.btn-admin-add:hover{transform:translateY(-1px);}
+.admin-item{display:flex;align-items:center;gap:0.85rem;padding:0.75rem 0.9rem;border-radius:9px;border:1.5px solid var(--border);margin-bottom:0.5rem;background:white;transition:all 0.2s;}
+.admin-item:hover{border-color:var(--sky-light);}
+.admin-item-emoji{font-size:1.6rem;}
+.admin-item-info{flex:1;}
+.admin-item-name{font-weight:700;font-size:0.88rem;}
+.admin-item-meta{font-size:0.75rem;color:var(--muted);}
+.admin-item-price{font-family:'Syne',sans-serif;font-weight:800;color:var(--sky);font-size:0.95rem;white-space:nowrap;}
+.admin-item-actions{display:flex;gap:0.4rem;}
+.btn-edit{background:var(--fog);border:1.5px solid var(--border);color:var(--ink);padding:0.35rem 0.65rem;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-edit:hover{border-color:var(--sky);color:var(--sky);}
+.btn-del{background:#fff5f5;border:1.5px solid #fecaca;color:#ef4444;padding:0.35rem 0.65rem;border-radius:6px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-del:hover{background:#ef4444;color:white;border-color:#ef4444;}
+.badge-selector{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.25rem;}
+.badge-option{padding:0.25rem 0.65rem;border-radius:5px;border:2px solid var(--border);background:white;cursor:pointer;font-size:0.75rem;font-weight:600;transition:all 0.2s;}
+.badge-option.sel{border-color:var(--sky);background:var(--sky);color:white;}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
+.admin-stat-card{background:var(--fog);border-radius:10px;padding:1rem;border:1.5px solid var(--border);text-align:center;}
+.admin-stat-val{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--sky);}
+.admin-stat-label{font-size:0.75rem;color:var(--muted);font-weight:600;}
+.admin-login{padding:2.5rem 1.5rem;text-align:center;}
+.admin-login h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:0.4rem;}
+.admin-login p{color:var(--muted);margin-bottom:1.5rem;font-size:0.88rem;}
+.admin-login-form{max-width:300px;margin:0 auto;display:flex;flex-direction:column;gap:0.85rem;}
+.admin-login-err{color:#ef4444;font-size:0.82rem;display:none;}
+.admin-login-err.show{display:block;}
+.admin-list-title{font-weight:700;font-size:0.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.75rem;margin-top:1.5rem;}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:3.5rem 1.5rem 1.5rem;}
+.footer-inner{max-width:1280px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+.footer-desc{font-size:0.85rem;line-height:1.7;margin:0.75rem 0 1rem;}
+.footer-social{display:flex;gap:0.6rem;}
+.footer-social a{width:34px;height:34px;background:rgba(255,255,255,0.08);border-radius:7px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;transition:all 0.2s;font-size:0.9rem;}
+.footer-social a:hover{background:var(--sky);color:white;}
+.footer-heading{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:white;margin-bottom:0.85rem;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:0.5rem;}
+.footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+.footer-links a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.82rem;}
+.footer-bottom a{color:var(--sky-light);text-decoration:none;}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-wrap{grid-template-columns:1fr;gap:1rem;}
+  .hero-sidebar{display:none;}
+  .hero-quick{flex-direction:row;}
+  .promo-row{grid-template-columns:repeat(2,1fr);}
+  .renew-top{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .navbar-inner{padding:0.5rem 1rem;gap:0.5rem;}
+  .nav-actions .nav-btn span:not(.cart-badge){display:none;}
+  .nav-logo-text small{display:none;}
+  .promo-bar .pb-right{display:none;}
+  .cat-navbar-inner{padding:0 0.75rem;}
+  .hero-wrap,.promo-row,.section-wrap{padding:0 0.75rem;}
+  .renew-top{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .admin-form{grid-template-columns:1fr;}
+  .plan-grid{grid-template-columns:repeat(3,1fr);}
+  .promo-row{grid-template-columns:1fr 1fr;}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;}
+  .hero-stats{gap:1rem;}
+  .hs-num{font-size:1.3rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .promo-row{grid-template-columns:1fr;}
+}
+
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:white;padding:1.25rem;box-shadow:0 8px 32px rgba(0,0,0,0.1);z-index:980;border-top:2px solid var(--border);}
+.mobile-menu.open{display:block;}
+.mobile-menu a,.mobile-menu button.mm-item{display:flex;align-items:center;gap:0.5rem;padding:0.65rem 0;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);background:none;border-left:none;border-right:none;border-top:none;width:100%;font-size:0.9rem;cursor:pointer;}
+.mobile-menu a:last-child{border:none;}
+</style>
+</head>
+<body>
+
+<!-- ══ PROMO BAR ══ -->
+<div class="promo-bar">
+  <strong>LIVRAISON GRATUITE</strong> à Dakar — Paiement Wave, Orange Money, Espèces
+  <div class="pb-right">
+    <span class="pb-clock"><i class="bi bi-clock-fill"></i><span id="liveClock">--:--:--</span> &nbsp;<span id="openStatus">●</span></span>
+    <a href="tel:+221787538500" class="pb-phone"><i class="bi bi-telephone-fill"></i> 78 753 85 00</a>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <!-- Logo -->
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon"><i class="bi bi-cpu-fill"></i></div>
+      <div class="nav-logo-text">Cosmos<span style="color:var(--accent)">Info</span><small>Solutions Numériques</small></div>
+    </a>
+
+    <!-- Search -->
+    <div class="nav-search">
+      <select class="nav-search-cat" id="searchCat">
+        <option value="all">Tout</option>
+        <option value="ordinateur">Ordinateurs</option>
+        <option value="imprimante">Imprimantes</option>
+        <option value="reseau">Réseau</option>
+        <option value="accessoire">Accessoires</option>
+        <option value="logiciel">Logiciels</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Rechercher un produit, logiciel, service..." onkeyup="searchProducts(this.value)">
+      <button class="nav-search-btn" onclick="doSearch()"><i class="bi bi-search"></i> Rechercher</button>
+    </div>
+
+    <!-- Right actions -->
+    <div class="nav-actions">
+      <button class="nav-btn btn-sub" onclick="scrollToRenew()">
+        <i class="bi bi-arrow-repeat"></i>
+        <div class="nav-btn-stack"><span class="nav-btn-main">Renouveler</span><span class="nav-btn-label">mon abonnement</span></div>
+      </button>
+      <button class="nav-btn" onclick="openCart()">
+        <i class="bi bi-bag"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+        <div class="nav-btn-stack"><span class="nav-btn-main">Panier</span></div>
+      </button>
+      <button class="nav-btn" onclick="openAdmin()">
+        <i class="bi bi-shield-lock-fill"></i>
+        <div class="nav-btn-stack"><span class="nav-btn-main">Admin</span></div>
+      </button>
+      <button class="hamburger" onclick="toggleMobile()"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#produits" onclick="toggleMobile()"><i class="bi bi-pc-display"></i> Matériel informatique</a>
+  <a href="#logiciels" onclick="toggleMobile()"><i class="bi bi-cpu"></i> Logiciels</a>
+  <a href="#abonnement" onclick="toggleMobile();scrollToRenew()"><i class="bi bi-arrow-repeat"></i> Renouveler abonnement</a>
+  <a href="#services" onclick="toggleMobile()"><i class="bi bi-tools"></i> Services</a>
+  <a href="#contact" onclick="toggleMobile()"><i class="bi bi-envelope"></i> Contact</a>
+  <button class="mm-item" onclick="toggleMobile();openAdmin()"><i class="bi bi-shield-lock-fill"></i> Panneau Admin</button>
+</div>
+
+<!-- ══ CATEGORY NAV ══ -->
+<div class="cat-navbar">
+  <div class="cat-navbar-inner">
+    <div style="position:relative;">
+      <button class="cat-nav-all" onclick="toggleCatDrop()">
+        <i class="bi bi-grid-fill"></i> Toutes catégories <i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+      </button>
+      <div class="cat-dropdown" id="catDropdown">
+        <button class="cat-dd-item" onclick="filterProducts('ordinateur',null);closeCatDrop()"><i class="bi bi-laptop"></i> Ordinateurs & PC</button>
+        <button class="cat-dd-item" onclick="filterProducts('imprimante',null);closeCatDrop()"><i class="bi bi-printer"></i> Imprimantes</button>
+        <button class="cat-dd-item" onclick="filterProducts('reseau',null);closeCatDrop()"><i class="bi bi-wifi"></i> Réseau & Connectivité</button>
+        <button class="cat-dd-item" onclick="filterProducts('accessoire',null);closeCatDrop()"><i class="bi bi-keyboard"></i> Accessoires</button>
+        <button class="cat-dd-item" onclick="document.getElementById('logiciels').scrollIntoView({behavior:'smooth'});closeCatDrop()"><i class="bi bi-cpu"></i> Logiciels</button>
+        <button class="cat-dd-item" onclick="scrollToRenew();closeCatDrop()"><i class="bi bi-arrow-repeat"></i> Renouveler abonnement</button>
+        <button class="cat-dd-item" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeCatDrop()"><i class="bi bi-headset"></i> Support technique</button>
+      </div>
+    </div>
+    <button class="cat-nav-item active" onclick="filterProducts('all',this)"><i class="bi bi-grid"></i> Tout</button>
+    <button class="cat-nav-item" onclick="filterProducts('ordinateur',this)"><i class="bi bi-laptop"></i> Ordinateurs</button>
+    <button class="cat-nav-item" onclick="filterProducts('imprimante',this)"><i class="bi bi-printer"></i> Imprimantes</button>
+    <button class="cat-nav-item" onclick="filterProducts('reseau',this)"><i class="bi bi-wifi"></i> Réseau</button>
+    <button class="cat-nav-item" onclick="filterProducts('accessoire',this)"><i class="bi bi-keyboard"></i> Accessoires</button>
+    <button class="cat-nav-item" onclick="document.getElementById('logiciels').scrollIntoView({behavior:'smooth'})"><i class="bi bi-cpu"></i> Logiciels</button>
+    <button class="cat-nav-item" onclick="scrollToRenew()" style="color:var(--accent2);"><i class="bi bi-arrow-repeat"></i> Renouveler</button>
+  </div>
+</div>
+
+<!-- ══ HERO SECTION ══ -->
+<div class="hero-wrap">
+  <!-- Left sidebar categories -->
+  <div class="hero-sidebar">
+    <div class="hero-sidebar-title"><i class="bi bi-grid-fill"></i> Catégories</div>
+    <button class="hs-item" onclick="filterProducts('ordinateur',null)"><i class="bi bi-laptop"></i> Ordinateurs & PC</button>
+    <button class="hs-item" onclick="filterProducts('imprimante',null)"><i class="bi bi-printer"></i> Imprimantes</button>
+    <button class="hs-item" onclick="filterProducts('reseau',null)"><i class="bi bi-wifi"></i> Réseau</button>
+    <button class="hs-item" onclick="filterProducts('accessoire',null)"><i class="bi bi-keyboard"></i> Accessoires</button>
+    <button class="hs-item" onclick="document.getElementById('logiciels').scrollIntoView({behavior:'smooth'})"><i class="bi bi-cpu"></i> Logiciels</button>
+    <button class="hs-item" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"><i class="bi bi-tools"></i> Maintenance</button>
+    <button class="hs-item" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"><i class="bi bi-wifi"></i> Réseaux & Infra</button>
+    <button class="hs-item" onclick="scrollToRenew()"><i class="bi bi-arrow-repeat"></i> Renouveler abonnement</button>
+    <button class="hs-item" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"><i class="bi bi-headset"></i> Support</button>
+  </div>
+
+  <!-- Main banner -->
+  <div class="hero-banner">
+    <div class="hero-banner-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-badge-pill"><i class="bi bi-geo-alt-fill"></i> Dakar, Sénégal — 7j/7</div>
+      <h1 class="hero-title">Votre partenaire<br><span class="hl">technologique</span><br>de <span class="hl2">confiance</span></h1>
+      <p class="hero-desc">Logiciels sur mesure, matériel certifié, maintenance et formation. Une expertise locale pour vos besoins numériques.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-p" onclick="document.getElementById('produits').scrollIntoView({behavior:'smooth'})"><i class="bi bi-shop"></i> Voir les produits</button>
+        <button class="btn-hero-s" onclick="scrollToRenew()"><i class="bi bi-arrow-repeat"></i> Renouveler abonnement</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-num">500+</div><div class="hs-label">Clients satisfaits</div></div>
+        <div><div class="hs-num">8 ans</div><div class="hs-label">D'expérience</div></div>
+        <div><div class="hs-num">24h</div><div class="hs-label">Support réactif</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right quick cards -->
+  <div class="hero-quick">
+    <a class="quick-card" onclick="scrollToRenew()">
+      <div class="quick-card-icon">🔄</div>
+      <div class="quick-card-label">Renouveler mon abonnement</div>
+      <div class="quick-card-sub">Rapide & sécurisé</div>
+    </a>
+    <a class="quick-card" onclick="document.getElementById('logiciels').scrollIntoView({behavior:'smooth'})">
+      <div class="quick-card-icon">🏪</div>
+      <div class="quick-card-label">Cosmos POS v6</div>
+      <div class="quick-card-sub">45 000 FCFA/an</div>
+    </a>
+    <a class="quick-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <div class="quick-card-icon">🛠️</div>
+      <div class="quick-card-label">Support technique</div>
+      <div class="quick-card-sub">Lun–Sam 8h–20h</div>
+    </a>
+  </div>
+</div>
+
+<!-- ══ PROMO CARDS ══ -->
+<div class="promo-row">
+  <div class="promo-card">
+    <div class="promo-card-icon pc-blue"><i class="bi bi-truck"></i></div>
+    <div><div class="promo-card-text">Livraison gratuite</div><div class="promo-card-sub">Dakar & périphéries</div></div>
+  </div>
+  <div class="promo-card">
+    <div class="promo-card-icon pc-green"><i class="bi bi-shield-check"></i></div>
+    <div><div class="promo-card-text">Garantie constructeur</div><div class="promo-card-sub">Sur tout le matériel</div></div>
+  </div>
+  <div class="promo-card">
+    <div class="promo-card-icon pc-orange"><i class="bi bi-arrow-repeat"></i></div>
+    <div><div class="promo-card-text">Renouvellement en ligne</div><div class="promo-card-sub">Wave · Orange Money</div></div>
+  </div>
+  <div class="promo-card">
+    <div class="promo-card-icon pc-purple"><i class="bi bi-headset"></i></div>
+    <div><div class="promo-card-text">Support 7j/7</div><div class="promo-card-sub">WhatsApp & téléphone</div></div>
+  </div>
+</div>
+
+<!-- ══ PRODUITS ══ -->
+<div class="section-wrap" id="produits">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-title">Matériel informatique</div>
+      <span class="section-tag-pill">Certifié & Garanti</span>
+    </div>
+    <a href="#" class="section-see-all" onclick="filterProducts('all',null);return false;">Tout voir <i class="bi bi-arrow-right"></i></a>
+  </div>
+  <div class="shop-filters" id="shopFilters">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">Tout</button>
+    <button class="filter-btn" onclick="filterProducts('ordinateur',this)"><i class="bi bi-laptop"></i> Ordinateurs</button>
+    <button class="filter-btn" onclick="filterProducts('imprimante',this)"><i class="bi bi-printer"></i> Imprimantes</button>
+    <button class="filter-btn" onclick="filterProducts('reseau',this)"><i class="bi bi-wifi"></i> Réseau</button>
+    <button class="filter-btn" onclick="filterProducts('accessoire',this)"><i class="bi bi-keyboard"></i> Accessoires</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- ══ LOGICIELS ══ -->
+<div class="section-wrap" id="logiciels" style="background:transparent;">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-title">Nos Logiciels</div>
+      <span class="section-tag-pill" style="background:var(--accent);color:var(--ink);">Made in Sénégal</span>
+    </div>
+  </div>
+  <div class="software-grid" id="softwareGrid"></div>
+</div>
+
+<!-- ══ ABONNEMENT / RENEWAL ══ -->
+<div class="section-wrap" id="abonnement">
+  <div class="renew-section">
+    <div class="renew-inner">
+      <div class="renew-top">
+        <!-- Left: info -->
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(0,229,195,0.15);border:1px solid rgba(0,229,195,0.3);color:var(--accent);padding:0.3rem 0.9rem;border-radius:50px;font-size:0.78rem;font-weight:700;margin-bottom:1rem;">
+            <i class="bi bi-arrow-repeat"></i> Espace Clients
+          </div>
+          <h2 class="renew-title">Renouveler votre<br><span>abonnement</span> logiciel</h2>
+          <p class="renew-desc">Vous êtes déjà client Cosmos Informatique ? Renouvelez votre licence en quelques clics. Paiement sécurisé via Wave, Orange Money ou en espèces.</p>
+          <div class="renew-badges">
+            <div class="renew-badge"><i class="bi bi-shield-check"></i> Paiement sécurisé</div>
+            <div class="renew-badge"><i class="bi bi-lightning-fill"></i> Activation immédiate</div>
+            <div class="renew-badge"><i class="bi bi-whatsapp"></i> Confirmation WhatsApp</div>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="renew-form-box">
+          <div class="renew-form-title"><i class="bi bi-arrow-repeat"></i> Formulaire de renouvellement</div>
+          <div class="renew-form-sub">Remplissez les informations de votre compte</div>
+
+          <div class="renew-form" id="renewFormEl">
+            <div class="form-group">
+              <label class="form-label">Votre nom complet *</label>
+              <input type="text" class="form-control" id="rName" placeholder="Mamadou Diop">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Téléphone / WhatsApp *</label>
+              <input type="tel" class="form-control" id="rPhone" placeholder="77 000 00 00" oninput="lookupClient(this.value)">
+            </div>
+
+            <!-- Client lookup result -->
+            <div class="client-result" id="clientResult">
+              <div class="client-result-name">
+                <i class="bi bi-person-check-fill" style="color:var(--sky);"></i>
+                <span id="clientResultName">—</span>
+                <span class="client-result-status" id="clientResultStatus"></span>
+              </div>
+              <div class="client-result-meta" id="clientResultMeta">—</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Logiciel à renouveler *</label>
+              <select class="form-control" id="rSoftware">
+                <option value="">Choisir un logiciel...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Choisir votre plan</label>
+              <div class="plan-grid" id="planGrid">
+                <label class="plan-option selected" onclick="selectPlan(this,'1mois',0)">
+                  <input type="radio" name="plan" value="1mois">
+                  <div class="plan-price" id="plan1Price">—</div>
+                  <div class="plan-label">1 mois</div>
+                </label>
+                <label class="plan-option" onclick="selectPlan(this,'6mois',10)">
+                  <input type="radio" name="plan" value="6mois">
+                  <div class="plan-price" id="plan6Price">—</div>
+                  <div class="plan-label">6 mois</div>
+                  <div class="plan-save">-10%</div>
+                </label>
+                <label class="plan-option" onclick="selectPlan(this,'12mois',20)">
+                  <input type="radio" name="plan" value="12mois">
+                  <div class="plan-price" id="plan12Price">—</div>
+                  <div class="plan-label">12 mois</div>
+                  <div class="plan-save">-20%</div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mode de paiement</label>
+              <select class="form-control" id="rPayment">
+                <option value="wave">💙 Wave</option>
+                <option value="orange">🟠 Orange Money</option>
+                <option value="especes">💵 Espèces (en boutique)</option>
+                <option value="virement">🏦 Virement bancaire</option>
+              </select>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--fog);border-radius:8px;padding:0.75rem 1rem;">
+              <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">Montant total</span>
+              <span style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:var(--sky);" id="renewTotal">— FCFA</span>
+            </div>
+
+            <button class="btn-renew-submit" onclick="submitRenewal()">
+              <i class="bi bi-arrow-repeat"></i> Confirmer le renouvellement
+            </button>
+
+            <div class="payment-methods">
+              <span class="pm-label">Paiements acceptés :</span>
+              <span class="pm-tag">💙 Wave</span>
+              <span class="pm-tag">🟠 Orange Money</span>
+              <span class="pm-tag">💵 Espèces</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="renew-steps">
+        <div class="renew-step">
+          <div class="renew-step-num">1</div>
+          <div class="renew-step-title">Remplir le formulaire</div>
+          <div class="renew-step-desc">Entrez votre nom, téléphone et choisissez votre logiciel</div>
+        </div>
+        <div class="renew-step">
+          <div class="renew-step-num">2</div>
+          <div class="renew-step-title">Confirmer & Payer</div>
+          <div class="renew-step-desc">Choisissez votre plan et mode de paiement Wave ou Orange Money</div>
+        </div>
+        <div class="renew-step">
+          <div class="renew-step-num">3</div>
+          <div class="renew-step-title">Activation immédiate</div>
+          <div class="renew-step-desc">Votre licence est renouvelée et confirmée par WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<div class="section-wrap">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-title">Avis clients</div>
+      <span class="section-tag-pill" style="background:#fbbf24;color:var(--ink);">★ 4.9/5</span>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Cosmos Pro a transformé la gestion de ma boutique. Avant je perdais des heures à faire mes comptes — maintenant tout est automatique. Je recommande les yeux fermés."</div>
+      <div class="testi-author"><div class="testi-avatar">AD</div><div><div class="testi-name">Aminata Diallo</div><div class="testi-role">Gérante, Boutique Médina</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"J'ai acheté 5 ordinateurs pour mon cybercafé ici. Prix compétitifs, garantie respectée et ils sont venus installer le réseau eux-mêmes. Service exceptionnel."</div>
+      <div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#ff6b2b,#e85520);">MB</div><div><div class="testi-name">Moussa Ba</div><div class="testi-role">Propriétaire, CyberSpace HLM</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Le renouvellement d'abonnement en ligne est super pratique ! J'ai renouvelé via Wave en 2 minutes et j'ai reçu la confirmation sur WhatsApp immédiatement."</div>
+      <div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#00e5c3,#00b8a0);color:#0a0f1e;">DF</div><div><div class="testi-name">Dr. Fatou Ndiaye</div><div class="testi-role">Médecin, Cabinet Almadies</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="section-wrap" id="contact">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-title">Contactez-nous</div>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+        <div><div class="contact-info-label">Téléphone / WhatsApp</div><a href="tel:+221787538500" class="contact-info-val">+221 78 753 85 00</a></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+        <div><div class="contact-info-label">Email</div><a href="mailto:contact@cosmosinformatique.com" class="contact-info-val">contact@cosmosinformatique.com</a></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+        <div><div class="contact-info-label">Adresse</div><span class="contact-info-val">Dakar, Sénégal</span></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon"><i class="bi bi-clock-fill"></i></div>
+        <div><div class="contact-info-label">Horaires</div><span class="contact-info-val">Lun – Sam : 8h00 – 20h00</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="form-success" id="formSuccess"><i class="bi bi-check-circle-fill" style="color:var(--accent);font-size:1.2rem;"></i> Message envoyé ! Nous vous répondrons dans les 24h.</div>
+      <div class="contact-form" id="contactForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+          <div class="form-group"><label class="form-label">Prénom & Nom</label><input type="text" class="form-control" id="cName" placeholder="Mamadou Diop"></div>
+          <div class="form-group"><label class="form-label">Téléphone</label><input type="tel" class="form-control" id="cPhone" placeholder="77 000 00 00"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Sujet</label>
+          <select class="form-control" id="cSubject">
+            <option value="">Choisir un sujet...</option>
+            <option>Demande de devis logiciel</option>
+            <option>Achat de matériel</option>
+            <option>Maintenance / Réparation</option>
+            <option>Renouvellement abonnement</option>
+            <option>Formation</option>
+            <option>Assistance technique</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" id="cMessage" placeholder="Décrivez votre besoin..." style="min-height:110px;resize:vertical;"></textarea></div>
+        <button class="btn-submit" onclick="submitContact()"><i class="bi bi-send-fill"></i> Envoyer le message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="#" style="display:flex;align-items:center;gap:0.5rem;text-decoration:none;margin-bottom:0.5rem;">
+          <div style="width:34px;height:34px;background:var(--sky);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:white;"><i class="bi bi-cpu-fill"></i></div>
+          <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:white;">Cosmos<span style="color:var(--accent)">Info</span></span>
+        </a>
+        <p class="footer-desc">Solutions informatiques professionnelles pour entreprises et particuliers à Dakar. Logiciels, matériel, maintenance et formation.</p>
+        <div class="footer-social">
+          <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://wa.me/221787538500" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Développement logiciel</a></li>
+          <li><a href="#produits">Vente matériel</a></li>
+          <li><a href="#services">Maintenance</a></li>
+          <li><a href="#services">Réseaux</a></li>
+          <li><a href="#services">Formation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Produits</div>
+        <ul class="footer-links">
+          <li><a href="#logiciels">Cosmos POS</a></li>
+          <li><a href="#logiciels">Cosmos RH</a></li>
+          <li><a href="#logiciels">Cosmos Stock</a></li>
+          <li><a href="#produits">Ordinateurs</a></li>
+          <li><a href="#produits">Imprimantes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact rapide</div>
+        <ul class="footer-links">
+          <li><a href="tel:+221787538500">📞 78 753 85 00</a></li>
+          <li><a href="https://wa.me/221787538500">💬 WhatsApp</a></li>
+          <li><a href="mailto:contact@cosmosinformatique.com">✉️ Email</a></li>
+          <li><a href="http://cosmosinformatique.com">🌐 cosmosinformatique.com</a></li>
+          <li><a href="#contact">📍 Dakar, Sénégal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Cosmos Informatique. Tous droits réservés.</div>
+      <div>Conçu avec <span style="color:var(--accent)">♥</span> à Dakar — <a href="http://cosmosinformatique.com">cosmosinformatique.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ CART TOAST ══ -->
+<div class="cart-toast" id="cartToast">
+  <i class="bi bi-bag-check-fill" style="color:var(--accent);font-size:1.1rem;"></i>
+  <span id="cartToastMsg">Produit ajouté</span>
+</div>
+
+<!-- ══ CART MODAL ══ -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span><i class="bi bi-bag-fill" style="color:var(--sky);"></i> Mon Panier</span>
+      <button class="modal-close" onclick="closeCart()"><i class="bi bi-x"></i></button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartFooter"></div>
+  </div>
+</div>
+
+<!-- ══ RENEWAL SUCCESS MODAL ══ -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Demande envoyée !</div>
+    <div class="success-desc">Votre demande de renouvellement a été reçue. Notre équipe va vous contacter sous peu pour confirmer le paiement et activer votre licence.</div>
+    <div class="success-detail" id="successDetail"></div>
+    <button class="btn-success-wa" onclick="sendRenewWA()"><i class="bi bi-whatsapp"></i> Confirmer via WhatsApp</button>
+    <button class="btn-success-close" onclick="closeSuccess()">Fermer</button>
+  </div>
+</div>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div class="admin-header">
+      <div class="admin-title"><i class="bi bi-shield-lock-fill"></i> Panneau <span>Admin</span></div>
+      <button class="admin-close" onclick="closeAdmin()"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="admin-body">
+      <div id="adminLoginScreen" class="admin-login">
+        <div style="font-size:3rem;margin-bottom:0.75rem;">🔐</div>
+        <h3>Accès Administrateur</h3>
+        <p>Entrez le mot de passe pour gérer vos articles et logiciels.</p>
+        <div class="admin-login-form">
+          <div class="form-group"><label class="form-label">Mot de passe</label><input type="password" class="form-control" id="adminPwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+          <div class="admin-login-err" id="adminLoginErr">Mot de passe incorrect.</div>
+          <button class="btn-admin-add" onclick="adminLogin()" style="justify-content:center;"><i class="bi bi-unlock-fill"></i> Se connecter</button>
+          <small style="color:var(--muted);font-size:0.72rem;">Mot de passe par défaut : cosmos2025</small>
+        </div>
+      </div>
+
+      <div id="adminContent" style="display:none;">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchTab('stats',this)"><i class="bi bi-bar-chart-fill"></i> Dashboard</button>
+          <button class="admin-tab" onclick="switchTab('products',this)"><i class="bi bi-pc-display"></i> Matériel</button>
+          <button class="admin-tab" onclick="switchTab('softwares',this)"><i class="bi bi-cpu"></i> Logiciels</button>
+          <button class="admin-tab" onclick="switchTab('clients',this)"><i class="bi bi-people-fill"></i> Clients</button>
+        </div>
+
+        <!-- STATS TAB -->
+        <div class="admin-tab-panel active" id="tab-stats">
+          <div class="admin-stats-grid" id="adminStatsGrid"></div>
+          <div class="admin-list-title">Articles matériel</div>
+          <div id="adminQuickList"></div>
+        </div>
+
+        <!-- PRODUCTS TAB -->
+        <div class="admin-tab-panel" id="tab-products">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;"><i class="bi bi-plus-circle-fill" style="color:var(--sky);"></i> Ajouter / Modifier un article</div>
+          <input type="hidden" id="editProductId" value="">
+          <div class="admin-form">
+            <div class="form-group"><label class="form-label">Nom du produit *</label><input type="text" class="form-control" id="pName" placeholder="Ex: Laptop Dell Inspiron 15"></div>
+            <div class="form-group"><label class="form-label">Catégorie *</label>
+              <select class="form-control" id="pCat">
+                <option value="ordinateur">Ordinateur</option><option value="imprimante">Imprimante</option>
+                <option value="reseau">Réseau</option><option value="accessoire">Accessoire</option><option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Prix (FCFA) *</label><input type="number" class="form-control" id="pPrice" placeholder="Ex: 320000"></div>
+            <div class="form-group"><label class="form-label">Émoji</label><input type="text" class="form-control" id="pEmoji" placeholder="💻" maxlength="4"></div>
+            <div class="form-group full"><label class="form-label">Description</label><input type="text" class="form-control" id="pDesc" placeholder="Ex: Intel Core i5, 8 Go RAM, 256 Go SSD"></div>
+            <div class="form-group full">
+              <label class="form-label">Badge</label>
+              <div class="badge-selector">
+                <div class="badge-option sel" onclick="selectBadge(this,'')">Aucun</div>
+                <div class="badge-option" onclick="selectBadge(this,'new')" style="border-color:#00e5c3;color:#00b8a0;">Nouveau</div>
+                <div class="badge-option" onclick="selectBadge(this,'promo')" style="border-color:#ff6b2b;color:#ff6b2b;">Promo</div>
+                <div class="badge-option" onclick="selectBadge(this,'pop')" style="border-color:#1e6bff;color:#1e6bff;">Populaire</div>
+              </div>
+              <input type="hidden" id="pBadge" value="">
+            </div>
+            <div class="full" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <button class="btn-admin-add" onclick="saveProduct()"><i class="bi bi-floppy-fill"></i> <span id="btnSaveProductLabel">Ajouter l'article</span></button>
+              <button onclick="cancelEditProduct()" id="btnCancelProduct" style="display:none;background:var(--fog);border:1.5px solid var(--border);padding:0.65rem 1rem;border-radius:9px;cursor:pointer;font-weight:600;"><i class="bi bi-x-circle"></i> Annuler</button>
+            </div>
+          </div>
+          <div class="admin-list" id="adminProductList"></div>
+        </div>
+
+        <!-- SOFTWARES TAB -->
+        <div class="admin-tab-panel" id="tab-softwares">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;"><i class="bi bi-plus-circle-fill" style="color:var(--sky);"></i> Ajouter / Modifier un logiciel</div>
+          <input type="hidden" id="editSoftId" value="">
+          <div class="admin-form">
+            <div class="form-group"><label class="form-label">Nom du logiciel *</label><input type="text" class="form-control" id="sName" placeholder="Ex: Cosmos POS v7"></div>
+            <div class="form-group"><label class="form-label">Icône (émoji)</label><input type="text" class="form-control" id="sIcon" placeholder="🏪" maxlength="4"></div>
+            <div class="form-group"><label class="form-label">Prix mensuel (FCFA) *</label><input type="number" class="form-control" id="sPrice" placeholder="Ex: 4000" oninput="updatePlanPrices()"></div>
+            <div class="form-group"><label class="form-label">Période affichée</label><input type="text" class="form-control" id="sPeriod" placeholder="Licence annuelle"></div>
+            <div class="form-group full"><label class="form-label">Description</label><textarea class="form-control" id="sDesc" placeholder="Décrivez le logiciel..." style="min-height:70px;resize:vertical;"></textarea></div>
+            <div class="form-group full"><label class="form-label">Fonctionnalités (une par ligne)</label><textarea class="form-control" id="sFeatures" placeholder="Gestion produits avec images&#10;Rapports en temps réel&#10;Fonctionne hors ligne" style="min-height:80px;resize:vertical;"></textarea></div>
+            <div class="full" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <button class="btn-admin-add" onclick="saveSoftware()"><i class="bi bi-floppy-fill"></i> <span id="btnSaveSoftLabel">Ajouter le logiciel</span></button>
+              <button onclick="cancelEditSoft()" id="btnCancelSoft" style="display:none;background:var(--fog);border:1.5px solid var(--border);padding:0.65rem 1rem;border-radius:9px;cursor:pointer;font-weight:600;"><i class="bi bi-x-circle"></i> Annuler</button>
+            </div>
+          </div>
+          <div class="admin-list" id="adminSoftList"></div>
+        </div>
+
+        <!-- CLIENTS TAB -->
+        <div class="admin-tab-panel" id="tab-clients">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;"><i class="bi bi-person-plus-fill" style="color:var(--sky);"></i> Gérer les clients abonnés</div>
+          <div class="admin-form">
+            <div class="form-group"><label class="form-label">Nom complet *</label><input type="text" class="form-control" id="cliName" placeholder="Aminata Diallo"></div>
+            <div class="form-group"><label class="form-label">Téléphone *</label><input type="tel" class="form-control" id="cliPhone" placeholder="77 000 00 00"></div>
+            <div class="form-group"><label class="form-label">Logiciel abonné *</label><select class="form-control" id="cliSoft"></select></div>
+            <div class="form-group"><label class="form-label">Date expiration *</label><input type="date" class="form-control" id="cliExpiry"></div>
+            <div class="form-group full" style="display:flex;gap:0.6rem;">
+              <button class="btn-admin-add" onclick="saveClient()"><i class="bi bi-person-plus-fill"></i> Ajouter le client</button>
+            </div>
+          </div>
+          <div class="admin-list-title">Clients enregistrés</div>
+          <div id="clientList"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  LIVE CLOCK
+// ══════════════════════════════════════════
+function updateClock(){
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const s=String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('liveClock').textContent=`${h}:${m}:${s}`;
+  const day=now.getDay(),hour=now.getHours();
+  const isOpen=day>=1&&day<=6&&hour>=8&&hour<20;
+  const el=document.getElementById('openStatus');
+  el.textContent=isOpen?'🟢 Ouvert':'🔴 Fermé';
+  el.style.color=isOpen?'#6ee7b7':'#fca5a5';
+}
+updateClock();setInterval(updateClock,1000);
+
+// ══════════════════════════════════════════
+//  DATA PERSISTENCE
+// ══════════════════════════════════════════
+const DEF_PRODUCTS=[
+  {id:1,name:'Ordinateur Portable HP 15',cat:'ordinateur',emoji:'💻',price:320000,desc:'Intel Core i5, 8 Go RAM, 256 Go SSD, Windows 11 Pro',badge:'pop'},
+  {id:2,name:'PC de Bureau Dell Optiplex',cat:'ordinateur',emoji:'🖥️',price:280000,desc:'Intel Core i7, 16 Go RAM, 512 Go SSD, idéal bureau',badge:'new'},
+  {id:3,name:'Imprimante Canon PIXMA',cat:'imprimante',emoji:'🖨️',price:85000,desc:'Impression couleur, scanner, WiFi intégré, jet d\'encre',badge:null},
+  {id:4,name:'Imprimante Ticket Thermique',cat:'imprimante',emoji:'🧾',price:45000,desc:'58mm, USB+Bluetooth, idéale pour caisse/boutique',badge:'pop'},
+  {id:5,name:'Switch Réseau 8 ports',cat:'reseau',emoji:'🔌',price:22000,desc:'Gigabit, plug-and-play, idéal PME et cybercafés',badge:null},
+  {id:6,name:'Routeur WiFi TP-Link',cat:'reseau',emoji:'📡',price:35000,desc:'Dual band AC1200, portée étendue, facile à configurer',badge:'new'},
+  {id:7,name:'Clavier + Souris sans fil',cat:'accessoire',emoji:'⌨️',price:12000,desc:'Combo ergonomique, longue autonomie, Windows/Mac',badge:null},
+  {id:8,name:'Disque Dur Externe 1To',cat:'accessoire',emoji:'💾',price:28000,desc:'USB 3.0, compact, idéal sauvegarde et transport de données',badge:'promo'},
+];
+const DEF_SOFTWARES=[
+  {id:1,icon:'🏪',name:'Cosmos POS v6',desc:'Logiciel de gestion de caisse et de boutique. Ventes, stock, dépenses, rapports, multi-utilisateurs.',features:['Gestion produits avec images','Ventes, dettes et prestations','Rapports et bénéfices en temps réel','Fonctionne hors ligne','Multi-utilisateurs et rôles'],price:45000,period:'Licence annuelle'},
+  {id:2,icon:'👥',name:'Cosmos RH',desc:'Gestion des ressources humaines adaptée aux PME sénégalaises. Paie, congés, présences et contrats.',features:['Gestion des employés','Calcul automatique des salaires','Suivi des présences et congés','Génération des fiches de paie','Tableau de bord RH'],price:60000,period:'Licence annuelle'},
+  {id:3,icon:'📦',name:'Cosmos Stock Pro',desc:'Gestion avancée des stocks et entrepôts. Alertes de rupture, valorisation et traçabilité.',features:['Gestion multi-entrepôts','Alertes stock bas automatiques','Valorisation FIFO/LIFO','Bons de commande fournisseurs','Export Excel et PDF'],price:35000,period:'Licence annuelle'},
+];
+
+let PRODUCTS=[],SOFTWARES=[],CLIENTS=[];
+function loadData(){
+  try{
+    PRODUCTS=JSON.parse(localStorage.getItem('ci_products'))||[...DEF_PRODUCTS];
+    SOFTWARES=JSON.parse(localStorage.getItem('ci_softwares'))||[...DEF_SOFTWARES];
+    CLIENTS=JSON.parse(localStorage.getItem('ci_clients'))||[];
+  }catch(e){PRODUCTS=[...DEF_PRODUCTS];SOFTWARES=[...DEF_SOFTWARES];CLIENTS=[];}
+}
+function saveData(){
+  try{
+    localStorage.setItem('ci_products',JSON.stringify(PRODUCTS));
+    localStorage.setItem('ci_softwares',JSON.stringify(SOFTWARES));
+    localStorage.setItem('ci_clients',JSON.stringify(CLIENTS));
+  }catch(e){}
+}
+loadData();
+
+let cart=[];
+const nextPid=()=>PRODUCTS.length?Math.max(...PRODUCTS.map(p=>p.id))+1:1;
+const nextSid=()=>SOFTWARES.length?Math.max(...SOFTWARES.map(s=>s.id))+1:1;
+const nextCid=()=>CLIENTS.length?Math.max(...CLIENTS.map(c=>c.id))+1:1;
+
+// ══════════════════════════════════════════
+//  RENDER PRODUCTS
+// ══════════════════════════════════════════
+let currentFilter='all';
+function renderProductsGrid(filter){
+  filter=filter||currentFilter;currentFilter=filter;
+  const grid=document.getElementById('productsGrid');
+  const list=filter==='all'?PRODUCTS:PRODUCTS.filter(p=>p.cat===filter);
+  if(!list.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--muted);"><i class="bi bi-inbox" style="font-size:2.5rem;display:block;margin-bottom:1rem;opacity:0.4;"></i>Aucun article dans cette catégorie.</div>`;return;}
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card">
+      ${p.badge?`<div class="product-badge badge-${p.badge}">${p.badge==='new'?'Nouveau':p.badge==='promo'?'Promo':'Populaire'}</div>`:''}
+      <div class="product-img">
+        ${p.emoji||'📦'}
+        <div class="product-wishlist" title="Favori"><i class="bi bi-heart"></i></div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price">${p.price.toLocaleString('fr-FR')} FCFA<small>TTC · Livraison incluse</small></div>
+        <div class="product-footer">
+          <button class="btn-cart" onclick="addToCart(${p.id})"><i class="bi bi-bag-plus"></i> Panier</button>
+          <button class="btn-buy-now" onclick="buyNow(${p.id})"><i class="bi bi-whatsapp"></i> Acheter</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.cat-nav-item').forEach(b=>b.classList.remove('active'));
+  if(btn){btn.classList.add('active');}
+  renderProductsGrid(cat);
+  document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════
+//  RENDER SOFTWARES
+// ══════════════════════════════════════════
+function renderSoftwares(){
+  document.getElementById('softwareGrid').innerHTML=SOFTWARES.map(s=>`
+    <div class="software-card">
+      <div class="software-icon">${s.icon||'💿'}</div>
+      <div class="software-name">${s.name}</div>
+      <div class="software-desc">${s.desc}</div>
+      <ul class="software-features">${(s.features||[]).map(f=>`<li>${f}</li>`).join('')}</ul>
+      <div class="software-footer">
+        <div class="software-price">${s.price.toLocaleString('fr-FR')} FCFA<small>${s.period}</small></div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn-soft" onclick="addToCartSoft(${s.id})"><i class="bi bi-bag-plus"></i> Commander</button>
+          <button class="btn-renew" onclick="quickRenew(${s.id})"><i class="bi bi-arrow-repeat"></i> Renouveler</button>
+        </div>
+      </div>
+    </div>`).join('');
+  populateSoftwareSelects();
+}
+
+function quickRenew(softId){
+  document.getElementById('rSoftware').value=softId;
+  scrollToRenew();
+  updatePlanPrices();
+}
+
+// ══════════════════════════════════════════
+//  SEARCH
+// ══════════════════════════════════════════
+function searchProducts(q){
+  if(!q.trim()){renderProductsGrid(currentFilter);return;}
+  q=q.toLowerCase();
+  const filtered=PRODUCTS.filter(p=>
+    p.name.toLowerCase().includes(q)||
+    p.desc.toLowerCase().includes(q)||
+    p.cat.toLowerCase().includes(q)
+  );
+  const grid=document.getElementById('productsGrid');
+  if(!filtered.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted);">Aucun résultat pour "${q}"</div>`;return;}
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card">
+      ${p.badge?`<div class="product-badge badge-${p.badge}">${p.badge==='new'?'Nouveau':p.badge==='promo'?'Promo':'Populaire'}</div>`:''}
+      <div class="product-img">${p.emoji||'📦'}</div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price">${p.price.toLocaleString('fr-FR')} FCFA<small>TTC</small></div>
+        <div class="product-footer">
+          <button class="btn-cart" onclick="addToCart(${p.id})"><i class="bi bi-bag-plus"></i> Panier</button>
+          <button class="btn-buy-now" onclick="buyNow(${p.id})"><i class="bi bi-whatsapp"></i> Acheter</button>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+}
+function doSearch(){searchProducts(document.getElementById('searchInput').value);}
+
+// ══════════════════════════════════════════
+//  CART
+// ══════════════════════════════════════════
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  const ex=cart.find(c=>c.id===id&&c.type==='product');
+  if(ex)ex.qty=(ex.qty||1)+1;
+  else cart.push({...p,type:'product',qty:1});
+  updateCartCount();showToast(`${p.name} ajouté au panier`);
+}
+function addToCartSoft(id){
+  const s=SOFTWARES.find(x=>x.id===id);if(!s)return;
+  if(cart.find(c=>c.id===id&&c.type==='soft')){showToast('Déjà dans le panier');return;}
+  cart.push({...s,type:'soft',qty:1});
+  updateCartCount();showToast(`${s.name} ajouté au panier`);
+}
+function buyNow(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  const msg=`Bonjour Cosmos Informatique,%0AJe souhaite acheter : ${p.name}%0APrix : ${p.price.toLocaleString('fr-FR')} FCFA%0AMerci de me contacter.`;
+  window.open(`https://wa.me/221787538500?text=${msg}`,'_blank');
+}
+function removeFromCart(id,type){
+  cart=cart.filter(c=>!(c.id===id&&c.type===type));
+  updateCartCount();renderCart();
+}
+function updateCartCount(){
+  document.getElementById('cartCount').textContent=cart.reduce((s,c)=>s+(c.qty||1),0);
+}
+function showToast(msg){
+  const t=document.getElementById('cartToast');
+  document.getElementById('cartToastMsg').textContent=msg;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);
+}
+function openCart(){renderCart();document.getElementById('cartModal').classList.add('open');}
+function closeCart(){document.getElementById('cartModal').classList.remove('open');}
+document.getElementById('cartModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeCart();});
+
+function renderCart(){
+  const c=document.getElementById('cartItems'),f=document.getElementById('cartFooter');
+  if(!cart.length){c.innerHTML=`<div class="cart-empty"><i class="bi bi-bag-x"></i>Votre panier est vide.<br><small style="color:var(--muted)">Ajoutez des produits ou logiciels.</small></div>`;f.innerHTML='';return;}
+  c.innerHTML=cart.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-icon">${i.emoji||i.icon||'📦'}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">${(i.price*(i.qty||1)).toLocaleString('fr-FR')} FCFA${i.qty>1?` × ${i.qty}`:''}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i.id},'${i.type}')"><i class="bi bi-x-circle"></i></button>
+    </div>`).join('');
+  const total=cart.reduce((s,i)=>s+(i.price*(i.qty||1)),0);
+  f.innerHTML=`<div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-val">${total.toLocaleString('fr-FR')} FCFA</span></div>
+    <button class="btn-checkout" onclick="checkout()"><i class="bi bi-whatsapp"></i> Commander via WhatsApp</button>`;
+}
+function checkout(){
+  const lines=cart.map(c=>`- ${c.name} (${(c.price*(c.qty||1)).toLocaleString('fr-FR')} FCFA)`).join('%0A');
+  const total=cart.reduce((s,c)=>s+(c.price*(c.qty||1)),0);
+  const msg=`Bonjour Cosmos Informatique,%0A%0AJe souhaite commander :%0A${lines}%0A%0ATotal : ${total.toLocaleString('fr-FR')} FCFA%0AMerci de me contacter.`;
+  window.open(`https://wa.me/221787538500?text=${msg}`,'_blank');
+}
+
+// ══════════════════════════════════════════
+//  SUBSCRIPTION RENEWAL
+// ══════════════════════════════════════════
+let selectedPlan='1mois',planDiscount=0,renewSoftPrice=0,renewWAMsg='';
+
+function populateSoftwareSelects(){
+  ['rSoftware','cliSoft'].forEach(id=>{
+    const sel=document.getElementById(id);
+    if(!sel)return;
+    const cur=sel.value;
+    sel.innerHTML=`<option value="">Choisir un logiciel...</option>`+
+      SOFTWARES.map(s=>`<option value="${s.id}">${s.icon||''} ${s.name} — ${s.price.toLocaleString('fr-FR')} FCFA/an</option>`).join('');
+    if(cur)sel.value=cur;
+  });
+}
+
+document.getElementById('rSoftware').addEventListener('change',updatePlanPrices);
+
+function updatePlanPrices(){
+  const softId=parseInt(document.getElementById('rSoftware').value);
+  const soft=SOFTWARES.find(s=>s.id===softId);
+  if(!soft){
+    ['plan1Price','plan6Price','plan12Price'].forEach(id=>document.getElementById(id).textContent='—');
+    document.getElementById('renewTotal').textContent='— FCFA';
+    return;
+  }
+  const monthly=Math.round(soft.price/12);
+  renewSoftPrice=monthly;
+  document.getElementById('plan1Price').textContent=`${monthly.toLocaleString('fr-FR')} F`;
+  document.getElementById('plan6Price').textContent=`${Math.round(monthly*6*0.9).toLocaleString('fr-FR')} F`;
+  document.getElementById('plan12Price').textContent=`${soft.price.toLocaleString('fr-FR')} F`;
+  updateRenewTotal();
+}
+
+function selectPlan(el,plan,discount){
+  document.querySelectorAll('.plan-option').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');selectedPlan=plan;planDiscount=discount;
+  updateRenewTotal();
+}
+
+function updateRenewTotal(){
+  const softId=parseInt(document.getElementById('rSoftware').value);
+  const soft=SOFTWARES.find(s=>s.id===softId);
+  if(!soft){document.getElementById('renewTotal').textContent='— FCFA';return;}
+  const monthly=Math.round(soft.price/12);
+  let total=0;
+  if(selectedPlan==='1mois')total=monthly;
+  else if(selectedPlan==='6mois')total=Math.round(monthly*6*(1-planDiscount/100));
+  else if(selectedPlan==='12mois')total=soft.price;
+  document.getElementById('renewTotal').textContent=`${total.toLocaleString('fr-FR')} FCFA`;
+  return total;
+}
+
+function lookupClient(phone){
+  const normalized=phone.replace(/\s/g,'');
+  const client=CLIENTS.find(c=>c.phone.replace(/\s/g,'')===normalized);
+  const box=document.getElementById('clientResult');
+  const nameEl=document.getElementById('clientResultName');
+  const metaEl=document.getElementById('clientResultMeta');
+  const statusEl=document.getElementById('clientResultStatus');
+  if(client&&normalized.length>=8){
+    box.classList.add('show');
+    nameEl.textContent=client.name;
+    const expiry=new Date(client.expiry);
+    const now=new Date();
+    const daysLeft=Math.ceil((expiry-now)/(1000*60*60*24));
+    const softName=SOFTWARES.find(s=>s.id===parseInt(client.softId))?.name||'—';
+    document.getElementById('rName').value=client.name;
+    document.getElementById('rSoftware').value=client.softId;
+    updatePlanPrices();
+    if(daysLeft>30){statusEl.textContent='✓ Actif';statusEl.className='client-result-status status-active';}
+    else if(daysLeft>0){statusEl.textContent=`⚠️ Expire dans ${daysLeft}j`;statusEl.className='client-result-status status-expire';}
+    else{statusEl.textContent='✗ Expiré';statusEl.className='client-result-status status-expired';}
+    metaEl.textContent=`Logiciel: ${softName} · Expiration: ${expiry.toLocaleDateString('fr-FR')}`;
+  }else{
+    box.classList.remove('show');
+  }
+}
+
+function submitRenewal(){
+  const name=document.getElementById('rName').value.trim();
+  const phone=document.getElementById('rPhone').value.trim();
+  const softId=parseInt(document.getElementById('rSoftware').value);
+  const payment=document.getElementById('rPayment').value;
+  if(!name||!phone||!softId){alert('Veuillez remplir tous les champs obligatoires (*).'); return;}
+  const soft=SOFTWARES.find(s=>s.id===softId);
+  if(!soft)return;
+  const monthly=Math.round(soft.price/12);
+  let total=0,duree='';
+  if(selectedPlan==='1mois'){total=monthly;duree='1 mois';}
+  else if(selectedPlan==='6mois'){total=Math.round(monthly*6*0.9);duree='6 mois (-10%)';}
+  else{total=soft.price;duree='12 mois (-20%)';}
+  const payNames={wave:'Wave',orange:'Orange Money',especes:'Espèces',virement:'Virement'};
+
+  document.getElementById('successDetail').innerHTML=`
+    <div class="success-detail-row"><span>Client</span><span>${name}</span></div>
+    <div class="success-detail-row"><span>Téléphone</span><span>${phone}</span></div>
+    <div class="success-detail-row"><span>Logiciel</span><span>${soft.icon} ${soft.name}</span></div>
+    <div class="success-detail-row"><span>Durée</span><span>${duree}</span></div>
+    <div class="success-detail-row"><span>Paiement</span><span>${payNames[payment]||payment}</span></div>
+    <div class="success-detail-row"><span>💰 Total à payer</span><span>${total.toLocaleString('fr-FR')} FCFA</span></div>`;
+
+  renewWAMsg=`Bonjour Cosmos Informatique 👋%0A%0AJe souhaite *renouveler mon abonnement* :%0A%0A👤 Nom : ${name}%0A📞 Téléphone : ${phone}%0A💻 Logiciel : ${soft.icon} ${soft.name}%0A📅 Durée : ${duree}%0A💳 Paiement : ${payNames[payment]||payment}%0A💰 Montant : ${total.toLocaleString('fr-FR')} FCFA%0A%0AMerci de confirmer et d'activer ma licence.`;
+
+  document.getElementById('successOverlay').classList.add('open');
+}
+
+function sendRenewWA(){window.open(`https://wa.me/221787538500?text=${renewWAMsg}`,'_blank');}
+function closeSuccess(){document.getElementById('successOverlay').classList.remove('open');}
+document.getElementById('successOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSuccess();});
+function scrollToRenew(){document.getElementById('abonnement').scrollIntoView({behavior:'smooth'});}
+
+// ══════════════════════════════════════════
+//  CATEGORY DROPDOWN
+// ══════════════════════════════════════════
+function toggleCatDrop(){document.getElementById('catDropdown').classList.toggle('open');}
+function closeCatDrop(){document.getElementById('catDropdown').classList.remove('open');}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.cat-nav-all'))closeCatDrop();
+});
+
+// ══════════════════════════════════════════
+//  CONTACT
+// ══════════════════════════════════════════
+function submitContact(){
+  const name=document.getElementById('cName').value.trim();
+  const phone=document.getElementById('cPhone').value.trim();
+  const subject=document.getElementById('cSubject').value;
+  const message=document.getElementById('cMessage').value.trim();
+  if(!name||!phone||!message){alert('Veuillez remplir au moins votre nom, téléphone et message.');return;}
+  const msg=`Bonjour, je suis ${name} (${phone}).%0ASujet: ${subject||'Demande générale'}%0A%0A${message}`;
+  window.open(`https://wa.me/221787538500?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank');
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+// ══════════════════════════════════════════
+//  MOBILE MENU
+// ══════════════════════════════════════════
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open');}
+window.addEventListener('scroll',()=>{
+  if(document.getElementById('mobileMenu').classList.contains('open'))
+    document.getElementById('mobileMenu').classList.remove('open');
+});
+
+// ══════════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════════
+const ADMIN_PASSWORD='cosmos2025';let adminLoggedIn=false;
+
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  if(adminLoggedIn){
+    document.getElementById('adminLoginScreen').style.display='none';
+    document.getElementById('adminContent').style.display='block';
+    renderAdminStats();renderAdminProductList();renderAdminSoftList();renderClientList();renderClientSoftSelect();
+  }else{
+    document.getElementById('adminLoginScreen').style.display='block';
+    document.getElementById('adminContent').style.display='none';
+  }
+}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
+document.getElementById('adminOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeAdmin();});
+
+function adminLogin(){
+  const pwd=document.getElementById('adminPwd').value;
+  const err=document.getElementById('adminLoginErr');
+  if(pwd===ADMIN_PASSWORD){
+    adminLoggedIn=true;
+    document.getElementById('adminLoginScreen').style.display='none';
+    document.getElementById('adminContent').style.display='block';
+    err.classList.remove('show');document.getElementById('adminPwd').value='';
+    renderAdminStats();renderAdminProductList();renderAdminSoftList();renderClientList();renderClientSoftSelect();
+  }else{err.classList.add('show');document.getElementById('adminPwd').value='';}
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+function renderAdminStats(){
+  document.getElementById('adminStatsGrid').innerHTML=`
+    <div class="admin-stat-card"><div class="admin-stat-val">${PRODUCTS.length}</div><div class="admin-stat-label">Articles matériel</div></div>
+    <div class="admin-stat-card"><div class="admin-stat-val">${SOFTWARES.length}</div><div class="admin-stat-label">Logiciels</div></div>
+    <div class="admin-stat-card"><div class="admin-stat-val">${CLIENTS.length}</div><div class="admin-stat-label">Clients abonnés</div></div>`;
+  document.getElementById('adminQuickList').innerHTML=PRODUCTS.map(p=>`
+    <div class="admin-item">
+      <div class="admin-item-emoji">${p.emoji||'📦'}</div>
+      <div class="admin-item-info"><div class="admin-item-name">${p.name}</div><div class="admin-item-meta">${p.cat}</div></div>
+      <div class="admin-item-price">${p.price.toLocaleString('fr-FR')} F</div>
+    </div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:1rem;">Aucun article.</p>';
+}
+
+// Products CRUD
+let selectedBadge='';
+function selectBadge(el,val){document.querySelectorAll('.badge-option').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');selectedBadge=val;document.getElementById('pBadge').value=val;}
+function saveProduct(){
+  const name=document.getElementById('pName').value.trim();
+  const cat=document.getElementById('pCat').value;
+  const price=parseInt(document.getElementById('pPrice').value);
+  const emoji=document.getElementById('pEmoji').value.trim()||'📦';
+  const desc=document.getElementById('pDesc').value.trim();
+  const badge=document.getElementById('pBadge').value||null;
+  const editId=document.getElementById('editProductId').value;
+  if(!name||!price){alert('Nom et prix sont obligatoires.');return;}
+  if(editId){const idx=PRODUCTS.findIndex(p=>p.id===parseInt(editId));if(idx>-1)PRODUCTS[idx]={...PRODUCTS[idx],name,cat,price,emoji,desc,badge:badge||null};cancelEditProduct();}
+  else PRODUCTS.push({id:nextPid(),name,cat,price,emoji,desc,badge:badge||null});
+  saveData();renderProductsGrid();renderAdminProductList();renderAdminStats();clearProductForm();showToast('Article sauvegardé ✓');
+}
+function clearProductForm(){document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pEmoji').value='';document.getElementById('pDesc').value='';selectBadge(document.querySelector('.badge-option'),'');}
+function editProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  switchTab('products',document.querySelectorAll('.admin-tab')[1]);
+  document.getElementById('pName').value=p.name;document.getElementById('pCat').value=p.cat;
+  document.getElementById('pPrice').value=p.price;document.getElementById('pEmoji').value=p.emoji||'';
+  document.getElementById('pDesc').value=p.desc||'';document.getElementById('editProductId').value=p.id;
+  document.getElementById('btnSaveProductLabel').textContent='Mettre à jour';
+  document.getElementById('btnCancelProduct').style.display='inline-flex';
+}
+function cancelEditProduct(){document.getElementById('editProductId').value='';document.getElementById('btnSaveProductLabel').textContent="Ajouter l'article";document.getElementById('btnCancelProduct').style.display='none';clearProductForm();}
+function deleteProduct(id){if(!confirm('Supprimer cet article ?'))return;PRODUCTS=PRODUCTS.filter(p=>p.id!==id);saveData();renderProductsGrid();renderAdminProductList();renderAdminStats();showToast('Article supprimé');}
+function renderAdminProductList(){
+  const el=document.getElementById('adminProductList');
+  if(!PRODUCTS.length){el.innerHTML='<p style="color:var(--muted);text-align:center;padding:1rem;">Aucun article.</p>';return;}
+  el.innerHTML=`<div class="admin-list-title">Articles existants (${PRODUCTS.length})</div>`+
+    PRODUCTS.map(p=>`<div class="admin-item"><div class="admin-item-emoji">${p.emoji||'📦'}</div><div class="admin-item-info"><div class="admin-item-name">${p.name}</div><div class="admin-item-meta">${p.cat}${p.badge?' · '+p.badge:''}</div></div><div class="admin-item-price">${p.price.toLocaleString('fr-FR')} F</div><div class="admin-item-actions"><button class="btn-edit" onclick="editProduct(${p.id})"><i class="bi bi-pencil-fill"></i></button><button class="btn-del" onclick="deleteProduct(${p.id})"><i class="bi bi-trash-fill"></i></button></div></div>`).join('');
+}
+
+// Softwares CRUD
+function saveSoftware(){
+  const name=document.getElementById('sName').value.trim();
+  const icon=document.getElementById('sIcon').value.trim()||'💿';
+  const price=parseInt(document.getElementById('sPrice').value);
+  const period=document.getElementById('sPeriod').value.trim()||'Licence annuelle';
+  const desc=document.getElementById('sDesc').value.trim();
+  const features=document.getElementById('sFeatures').value.split('\n').map(f=>f.trim()).filter(Boolean);
+  const editId=document.getElementById('editSoftId').value;
+  if(!name||!price){alert('Nom et prix sont obligatoires.');return;}
+  if(editId){const idx=SOFTWARES.findIndex(s=>s.id===parseInt(editId));if(idx>-1)SOFTWARES[idx]={...SOFTWARES[idx],name,icon,price,period,desc,features};cancelEditSoft();}
+  else SOFTWARES.push({id:nextSid(),name,icon,price,period,desc,features});
+  saveData();renderSoftwares();renderAdminSoftList();renderAdminStats();clearSoftForm();showToast('Logiciel sauvegardé ✓');
+}
+function clearSoftForm(){['sName','sIcon','sPrice','sPeriod','sDesc','sFeatures'].forEach(id=>document.getElementById(id).value='');}
+function editSoftware(id){
+  const s=SOFTWARES.find(x=>x.id===id);if(!s)return;
+  switchTab('softwares',document.querySelectorAll('.admin-tab')[2]);
+  document.getElementById('sName').value=s.name;document.getElementById('sIcon').value=s.icon||'';
+  document.getElementById('sPrice').value=s.price;document.getElementById('sPeriod').value=s.period||'';
+  document.getElementById('sDesc').value=s.desc||'';document.getElementById('sFeatures').value=(s.features||[]).join('\n');
+  document.getElementById('editSoftId').value=s.id;
+  document.getElementById('btnSaveSoftLabel').textContent='Mettre à jour';
+  document.getElementById('btnCancelSoft').style.display='inline-flex';
+}
+function cancelEditSoft(){document.getElementById('editSoftId').value='';document.getElementById('btnSaveSoftLabel').textContent='Ajouter le logiciel';document.getElementById('btnCancelSoft').style.display='none';clearSoftForm();}
+function deleteSoftware(id){if(!confirm('Supprimer ce logiciel ?'))return;SOFTWARES=SOFTWARES.filter(s=>s.id!==id);saveData();renderSoftwares();renderAdminSoftList();renderAdminStats();showToast('Logiciel supprimé');}
+function renderAdminSoftList(){
+  const el=document.getElementById('adminSoftList');
+  if(!SOFTWARES.length){el.innerHTML='<p style="color:var(--muted);text-align:center;padding:1rem;">Aucun logiciel.</p>';return;}
+  el.innerHTML=`<div class="admin-list-title">Logiciels existants (${SOFTWARES.length})</div>`+
+    SOFTWARES.map(s=>`<div class="admin-item"><div class="admin-item-emoji">${s.icon||'💿'}</div><div class="admin-item-info"><div class="admin-item-name">${s.name}</div><div class="admin-item-meta">${s.period||''}</div></div><div class="admin-item-price">${s.price.toLocaleString('fr-FR')} F</div><div class="admin-item-actions"><button class="btn-edit" onclick="editSoftware(${s.id})"><i class="bi bi-pencil-fill"></i></button><button class="btn-del" onclick="deleteSoftware(${s.id})"><i class="bi bi-trash-fill"></i></button></div></div>`).join('');
+}
+
+// Clients CRUD
+function renderClientSoftSelect(){
+  const sel=document.getElementById('cliSoft');
+  sel.innerHTML='<option value="">Choisir logiciel...</option>'+
+    SOFTWARES.map(s=>`<option value="${s.id}">${s.icon||''} ${s.name}</option>`).join('');
+}
+function saveClient(){
+  const name=document.getElementById('cliName').value.trim();
+  const phone=document.getElementById('cliPhone').value.trim();
+  const softId=document.getElementById('cliSoft').value;
+  const expiry=document.getElementById('cliExpiry').value;
+  if(!name||!phone||!softId||!expiry){alert('Tous les champs sont obligatoires.');return;}
+  CLIENTS.push({id:nextCid(),name,phone,softId,expiry});
+  saveData();renderClientList();renderAdminStats();
+  ['cliName','cliPhone','cliExpiry'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cliSoft').value='';
+  showToast('Client ajouté ✓');
+}
+function deleteClient(id){if(!confirm('Supprimer ce client ?'))return;CLIENTS=CLIENTS.filter(c=>c.id!==id);saveData();renderClientList();renderAdminStats();}
+function renderClientList(){
+  const el=document.getElementById('clientList');
+  if(!CLIENTS.length){el.innerHTML='<p style="color:var(--muted);text-align:center;padding:1rem;">Aucun client enregistré.</p>';return;}
+  const now=new Date();
+  el.innerHTML=CLIENTS.map(c=>{
+    const soft=SOFTWARES.find(s=>s.id===parseInt(c.softId));
+    const expiry=new Date(c.expiry);
+    const days=Math.ceil((expiry-now)/(1000*60*60*24));
+    const statusClass=days>30?'status-active':days>0?'status-expire':'status-expired';
+    const statusText=days>30?'Actif':days>0?`Expire dans ${days}j`:'Expiré';
+    return `<div class="admin-item">
+      <div class="admin-item-emoji">👤</div>
+      <div class="admin-item-info">
+        <div class="admin-item-name">${c.name} <span class="client-result-status ${statusClass}">${statusText}</span></div>
+        <div class="admin-item-meta">📞 ${c.phone} · ${soft?soft.icon+' '+soft.name:'—'} · Exp: ${expiry.toLocaleDateString('fr-FR')}</div>
+      </div>
+      <div class="admin-item-actions"><button class="btn-del" onclick="deleteClient(${c.id})"><i class="bi bi-trash-fill"></i></button></div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+renderProductsGrid('all');
+renderSoftwares();
+populateSoftwareSelects();
+</script>
+</body>
+</html>
